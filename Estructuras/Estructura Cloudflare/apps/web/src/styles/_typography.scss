@@ -1,0 +1,81 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Estilos de texto del Brandbook. En móvil los titulares grandes se escalan con clamp().
+
+.t-display-xl {
+  font-family: $font-display;
+  font-size: clamp(44px, 8vw, 72px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.t-display {
+  font-family: $font-display;
+  font-size: clamp(36px, 5.5vw, 52px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.t-h1 {
+  font-family: $font-display;
+  font-size: clamp(30px, 4vw, 36px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.t-h2 {
+  font-family: $font-display;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.t-h3 {
+  font-family: $font-display;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.t-kpi {
+  font-family: $font-display;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.t-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.t-small {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.t-overline {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.t-muted {
+  color: var(--ink-muted);
+}

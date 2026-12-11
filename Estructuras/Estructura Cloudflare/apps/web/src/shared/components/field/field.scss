@@ -1,0 +1,67 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.fn-field {
+  display: grid;
+  gap: 6px;
+
+  &__label {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  &__control {
+    width: 100%;
+    height: 48px;
+    padding: 0 $space-4;
+    border: 1.5px solid var(--line-strong);
+    border-radius: $radius-md;
+    background: var(--surface-raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; // 16px evita el zoom automático en iPhone
+    transition: border-color 120ms ease;
+
+    &:hover {
+      border-color: var(--ink-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+      border-color: var(--ink);
+    }
+
+    &--select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+      background-position:
+        calc(100% - 20px) 21px,
+        calc(100% - 15px) 21px;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: $space-7;
+    }
+  }
+
+  &--error &__control {
+    border-color: var(--danger);
+  }
+
+  &__hint {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
+
+  &__error {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--danger);
+  }
+}

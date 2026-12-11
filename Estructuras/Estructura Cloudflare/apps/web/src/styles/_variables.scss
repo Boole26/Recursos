@@ -1,0 +1,108 @@
+// TODO(plantilla): tokens de la marca del producto (colores, tipografía). Los nombres de las
+// variables CSS (--ink, --primary, --accent…) se quedan: los usan todos los componentes.
+// Tokens del Brandbook del producto.
+// Fuente: project/tokens.json. Si cambia el Brandbook, se cambia aquí y en ningún otro lado.
+
+// ── Colores de marca (paleta B, 8 dic 2026) ──────────────────────────────
+$brand-primary: #05372e; // Verde Mi Producto, ancla (~50%)
+$arena: #fbf6ee; // neutro cálido (~25%)
+$menta: #9fd8c0; // co-protagonista, color de Mi Producto (~15%)
+$brand-accent: #ff8a73; // crestas y acento (~10%). Nunca como texto sobre claro.
+$sol: #f2b33d; // solo detalles pequeños
+
+// ── Mascota (solo ilustraciones) ─────────────────────────────────────────
+$dino-durazno: #ffa898;
+$dino-crema: #fff4e6;
+$dino-contorno: #1f4a40;
+
+// ── Tema claro (el sitio usa Arena por defecto) ──────────────────────────
+$light: (
+  'surface': #fbf6ee,
+  'surface-raised': #ffffff,
+  'surface-sunken': #f2ebdf,
+  'menta-soft': #d7f1e6,
+  'ink': #05372e,
+  'ink-muted': #4d6a63,
+  'line': #d9d0c1,
+  'line-strong': #8c8270,
+  'primary': $brand-primary,
+  'on-primary': #ffffff,
+  'accent': $brand-accent,
+  'on-accent': #02241d,
+  'coral-text': #b23a26,
+  'coral-soft': #ffe6df,
+  'success': #13704f,
+  'success-soft': #ddf2e8,
+  'warning': #8a5a00,
+  'warning-soft': #fdf0d2,
+  'danger': #9e1b32,
+  'danger-soft': #fbe1e5,
+  'focus-ring': #b23a26,
+  'shadow-card': '0 1px 2px rgba(5,55,46,0.06), 0 8px 24px rgba(5,55,46,0.08)',
+  'shadow-pop': '0 16px 40px rgba(5,55,46,0.18)',
+);
+
+// ── Tema oscuro (bloques en Verde Mi Producto: data-theme="dark") ───────────────
+$dark: (
+  'surface': #03241e,
+  'surface-raised': #0a3a31,
+  'surface-sunken': #021a16,
+  'menta-soft': #0e4a3c,
+  'ink': #f6f1e8,
+  'ink-muted': #a8c1ba,
+  'line': #1f5448,
+  'line-strong': #4f8a7b,
+  'primary': $brand-accent,
+  'on-primary': #02241d,
+  'accent': $brand-accent,
+  'on-accent': #02241d,
+  'coral-text': #ff9a86,
+  'coral-soft': #4a2620,
+  'success': #5fd3a6,
+  'success-soft': #0e4a38,
+  'warning': #f2b33d,
+  'warning-soft': #4a3a10,
+  'danger': #ff8fa0,
+  'danger-soft': #4a1824,
+  'focus-ring': #ff9a86,
+  'shadow-card': '0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35)',
+  'shadow-pop': '0 16px 40px rgba(0,0,0,0.5)',
+);
+
+// ── Tipografía ───────────────────────────────────────────────────────────
+$font-display: 'Outfit Variable', 'Outfit', 'Figtree Variable', system-ui, sans-serif;
+$font-sans:
+  'Figtree Variable',
+  'Figtree',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  sans-serif;
+
+// ── Espaciado ────────────────────────────────────────────────────────────
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 80px; // entre secciones en la web
+
+// ── Radios (la marca es redonda) ─────────────────────────────────────────
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 24px;
+$radius-xl: 40px;
+$radius-pill: 999px;
+
+// ── Layout y movimiento ──────────────────────────────────────────────────
+$container: 1200px;
+$header-height: 72px;
+$breakpoints: (
+  'sm': 640px,
+  'md': 900px,
+  'lg': 1200px,
+);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);

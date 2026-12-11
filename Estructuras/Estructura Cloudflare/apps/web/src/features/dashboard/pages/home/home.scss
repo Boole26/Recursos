@@ -1,0 +1,8 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.home {
+  &__business {
+    color: var(--coral-text);
+  }
+}

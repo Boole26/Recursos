@@ -1,0 +1,68 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+@use 'styles/typography';
+
+:root {
+  @include theme-vars($light);
+  --font-display: #{$font-display};
+  --font-sans: #{$font-sans};
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  @include theme-vars($dark);
+  color-scheme: dark;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 16px;
+  line-height: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-display;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  @include focus-ring;
+}
+
+.not-found__crests {
+  width: 120px;
+  --crest-color: var(--accent);
+}

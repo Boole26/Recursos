@@ -1,0 +1,66 @@
+@use '../../../styles/variables' as *;
+
+.fn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  color: var(--ink);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    background: $brand-primary;
+    border-radius: 28%;
+    --crest-color: #{$brand-accent};
+
+    svg {
+      width: 70%;
+      height: auto;
+    }
+  }
+
+  &__text {
+    display: grid;
+    line-height: 1;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__by {
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  &--sm &__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  &--sm &__name {
+    font-size: 18px;
+  }
+
+  &--md &__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  &--md &__name {
+    font-size: 22px;
+  }
+
+  &--lg &__icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  &--lg &__name {
+    font-size: 30px;
+  }
+}

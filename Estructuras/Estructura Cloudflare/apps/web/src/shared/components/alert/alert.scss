@@ -1,0 +1,34 @@
+@use '../../../styles/variables' as *;
+
+.fn-alert {
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  border-left: 5px solid;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+
+  &--info {
+    background: var(--menta-soft);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  &--success {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  &--warning {
+    background: var(--warning-soft);
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+
+  &--danger {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+}
