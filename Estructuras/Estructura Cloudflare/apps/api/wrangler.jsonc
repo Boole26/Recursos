@@ -1,0 +1,119 @@
+// Un solo Worker sirve la web (archivos estáticos de apps/web/dist) y la API (/api/*).
+// Tres entornos: el nivel superior es LOCAL (pnpm dev), luego "staging" y "production".
+// Ojo: los bindings (Hyperdrive, rate limit, vars, rutas) NO se heredan entre entornos:
+// cada entorno declara los suyos. Los secretos van con `wrangler secret put` (ver docs/deployment.md).
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // TODO(plantilla): nombre del Worker en cada entorno, dominios (mi. y mi-staging.), ids de
+  // Hyperdrive (uno por entorno, caché desactivada), EMAIL_FROM/EMAIL_REPLY_TO y namespace_id de
+  // los rate limiters (únicos por cuenta de Cloudflare). Ver README.md → "Empezar un producto".
+  "name": "mi-producto-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  // Tareas programadas (src/jobs/cron). Las expresiones deben coincidir con CRONS.
+  "triggers": { "crons": ["17 8 * * *"] },
+
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Solo /api/* pasa por el Worker; las pantallas se sirven directo (no cuestan peticiones).
+    "run_worker_first": ["/api/*"],
+  },
+
+  // ── LOCAL ────────────────────────────────────────────────────────────────
+  "vars": {
+    "ENVIRONMENT": "local",
+    "APP_URL": "http://localhost:5173",
+    "EMAIL_TRANSPORT": "log",
+    "EMAIL_FROM": "Mi Producto <no-responder@correo.example.com>",
+    "EMAIL_REPLY_TO": "info@example.com",
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      // PostgreSQL local (ver docs/deployment.md → "Desarrollo local"). Sin datos reales.
+      "localConnectionString": "postgres://app:app@localhost:5432/app_dev",
+    },
+  ],
+  "ratelimits": [
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 },
+    },
+    {
+      "name": "API_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 300, "period": 60 },
+    },
+  ],
+
+  "env": {
+    // ── STAGING: automático con cada merge a main ────────────────────────
+    "staging": {
+      "name": "mi-producto-staging",
+      "routes": [{ "pattern": "mi-staging.example.com", "custom_domain": true }],
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "APP_URL": "https://mi-staging.example.com",
+        "EMAIL_TRANSPORT": "resend",
+        "EMAIL_FROM": "Mi Producto (staging) <no-responder@correo.example.com>",
+        "EMAIL_REPLY_TO": "info@example.com",
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          /* TODO(plantilla): id de Hyperdrive de staging */ "id": "00000000000000000000000000000002",
+        },
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "2001",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "API_RATE_LIMITER",
+          "namespace_id": "2002",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
+    },
+
+    // ── PRODUCCIÓN: solo a mano (botón "Run workflow" en GitHub) ──────────
+    "production": {
+      "name": "mi-producto",
+      "routes": [{ "pattern": "mi.example.com", "custom_domain": true }],
+      "vars": {
+        "ENVIRONMENT": "production",
+        "APP_URL": "https://mi.example.com",
+        "EMAIL_TRANSPORT": "resend",
+        "EMAIL_FROM": "Mi Producto <no-responder@correo.example.com>",
+        "EMAIL_REPLY_TO": "info@example.com",
+      },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          /* TODO(plantilla): id de Hyperdrive de producción */ "id": "00000000000000000000000000000003",
+        },
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "3001",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "API_RATE_LIMITER",
+          "namespace_id": "3002",
+          "simple": { "limit": 300, "period": 60 },
+        },
+      ],
+    },
+  },
+}

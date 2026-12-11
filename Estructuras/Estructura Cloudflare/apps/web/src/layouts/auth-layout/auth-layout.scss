@@ -1,0 +1,119 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.auth-layout {
+  min-height: 100dvh;
+  display: grid;
+
+  @include up('md') {
+    grid-template-columns: minmax(320px, 5fr) 7fr;
+  }
+
+  &__brand {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    padding: $space-7;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include up('md') {
+      display: flex;
+    }
+
+    .fn-brand__name {
+      color: var(--ink);
+    }
+  }
+
+  &__tagline {
+    font-family: $font-display;
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    max-width: 12ch;
+    color: var(--ink);
+  }
+
+  &__crests {
+    position: absolute;
+    right: -40px;
+    bottom: -20px;
+    width: 340px;
+    opacity: 0.9;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    padding: $space-4 $space-4 $space-7;
+
+    @include up('md') {
+      padding: $space-5 $space-7;
+    }
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 48px;
+
+    @include up('md') {
+      justify-content: flex-end;
+    }
+  }
+
+  &__mobile-brand {
+    @include up('md') {
+      display: none;
+    }
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding-top: $space-6;
+  }
+}
+
+// Bloques de los formularios de cuenta
+.auth-form {
+  display: grid;
+  gap: $space-5;
+
+  &__head {
+    display: grid;
+    gap: $space-2;
+  }
+
+  &__fields {
+    display: grid;
+    gap: $space-4;
+  }
+
+  &__foot {
+    font-size: 14px;
+    color: var(--ink-muted);
+    text-align: center;
+
+    a {
+      color: var(--coral-text);
+      font-weight: 600;
+    }
+  }
+
+  &__link-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -$space-2;
+
+    a {
+      font-size: 14px;
+      color: var(--coral-text);
+      font-weight: 600;
+    }
+  }
+}

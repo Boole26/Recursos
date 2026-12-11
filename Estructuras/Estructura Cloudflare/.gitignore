@@ -1,0 +1,21 @@
+node_modules
+dist
+coverage
+*.log
+*.local
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Cloudflare
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+worker-configuration.d.ts
+
+# Variables locales
+.env
+.env.*
+!.env.example
