@@ -7,6 +7,7 @@ Estructuras base de Boole para empezar proyectos. Cada carpeta de `Estructuras/`
 
 | Estructura | Para qué |
 | --- | --- |
+| `Estructura Cloudflare` | Proyectos medianos y grandes: cuentas, datos de clientes, varios negocios, pagos, integraciones (plantilla completa, lista para copiar) |
 | `Estructura React` | Sitios y herramientas pequeñas sin cuentas ni datos de clientes |
 | `Estructura Node` | APIs con Express (módulos routes → controller → service → repository) |
 | `Estructura Angular` | Aplicaciones web con Angular |

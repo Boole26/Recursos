@@ -1,0 +1,8 @@
+# Secretos para `pnpm dev` (local). Copia este archivo a .dev.vars (nunca se sube al repositorio).
+# En staging y producción los pone el despliegue (ver docs/deployment.md).
+
+# Cualquier texto de 32+ caracteres. Genera uno con: openssl rand -base64 48
+BETTER_AUTH_SECRET=cambia-esto-por-un-texto-largo-y-aleatorio-de-32-o-mas
+
+# En local los correos salen en la consola (EMAIL_TRANSPORT=log): no hace falta Resend.
+# RESEND_API_KEY=

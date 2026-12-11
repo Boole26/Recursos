@@ -1,0 +1,102 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.team {
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-3 0;
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__who {
+    display: flex;
+    gap: $space-3;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--menta-soft);
+    font-family: $font-display;
+    font-weight: 700;
+  }
+
+  &__email {
+    overflow-wrap: anywhere;
+  }
+
+  &__you {
+    margin-left: $space-1;
+    padding: 1px 8px;
+    border-radius: $radius-pill;
+    background: var(--coral-soft);
+    color: var(--coral-text);
+    font-size: 12px;
+  }
+
+  &__controls {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+
+    select {
+      height: 36px;
+      padding: 0 $space-3;
+      border: 1.5px solid var(--line-strong);
+      border-radius: $radius-sm;
+      background: var(--surface-raised);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      @include focus-ring;
+    }
+  }
+
+  &__role {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: $radius-pill;
+    background: var(--surface-sunken);
+  }
+
+  &__legend {
+    list-style: none;
+    margin: 0;
+    padding: $space-3 0 0;
+    display: grid;
+    gap: 2px;
+    border-top: 1px dashed var(--line);
+  }
+
+  &__invite {
+    display: grid;
+    gap: $space-4;
+
+    @include up('sm') {
+      grid-template-columns: 2fr 1fr;
+      align-items: start;
+    }
+  }
+}

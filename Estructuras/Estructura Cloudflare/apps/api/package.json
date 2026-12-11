@@ -1,0 +1,36 @@
+{
+  "name": "@app/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Worker de Mi Producto: sirve la web y la API (Hono), con tareas de Cron, Colas y Workflows",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/ensure-web-dist.mjs",
+    "dev": "wrangler dev --port 8787",
+    "build": "node scripts/ensure-web-dist.mjs && wrangler deploy --dry-run --outdir dist",
+    "types": "wrangler types src/config/worker-configuration.d.ts --include-runtime false > /dev/null",
+    "typecheck": "pnpm types && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx database/scripts/migrate.ts",
+    "db:seed": "tsx database/seeds/seed-dev.ts"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@hono/zod-validator": "0.9.1",
+    "better-auth": "1.7.30",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.24",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261209.1",
+    "@types/node": "22.19.3",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15",
+    "vitest": "4.1.12",
+    "wrangler": "4.173.1"
+  }
+}

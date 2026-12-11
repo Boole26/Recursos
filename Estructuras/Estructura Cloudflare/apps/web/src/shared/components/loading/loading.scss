@@ -1,0 +1,23 @@
+@use '../../../styles/mixins' as *;
+
+.fn-loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+
+  &__crests {
+    width: 72px;
+    animation: fn-pulse 1.2s ease-in-out infinite;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+@keyframes fn-pulse {
+  50% {
+    opacity: 0.4;
+    transform: translateY(-4px);
+  }
+}
