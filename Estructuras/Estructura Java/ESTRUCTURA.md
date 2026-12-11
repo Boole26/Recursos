@@ -1,3 +1,8 @@
+# Estructura Java
+
+Árbol de carpetas de un proyecto con esta estructura. Las reglas para trabajar en él están en `AGENTS.md` (esta misma carpeta), que se copia a la raíz de cada proyecto.
+
+```text
 Proyecto Java & springboot/
 ├── src/
 │   ├── main/
@@ -63,3 +68,4 @@ Proyecto Java & springboot/
 ├── mvnw
 ├── mvnw.cmd
 └── README.md
+```

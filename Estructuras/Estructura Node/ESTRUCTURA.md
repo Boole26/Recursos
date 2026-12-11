@@ -1,3 +1,8 @@
+# Estructura Node
+
+Árbol de carpetas de un proyecto con esta estructura. Las reglas para trabajar en él están en `AGENTS.md` (esta misma carpeta), que se copia a la raíz de cada proyecto.
+
+```text
 Proyecto Node/
 ├── src/
 │   ├── app.js
@@ -70,3 +75,4 @@ Proyecto Node/
 ├── package.json
 ├── package-lock.json
 └── README.md
+```
