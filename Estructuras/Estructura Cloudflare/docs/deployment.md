@@ -15,14 +15,15 @@ TODO(plantilla): llena esta tabla con las cuentas y recursos del producto (sin c
 
 ## Secretos y variables
 
-| Nombre                  | Dónde                             | Para qué                                                                                                                                                    |
-| ----------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | GitHub → secreto del repositorio  | Token "<producto> CI": Workers Scripts, Hyperdrive, KV (editar), Account Settings (leer); Workers Routes y DNS solo del dominio del producto                |
-| `CLOUDFLARE_ACCOUNT_ID` | GitHub → variable del repositorio |                                                                                                                                                             |
-| `DATABASE_URL`          | GitHub → secreto de cada entorno  | Cadena directa (sin `-pooler`) de la rama de Neon de ese entorno. Solo para migrar desde el CI                                                              |
-| `RESEND_API_KEY`        | GitHub → secreto de cada entorno  | El despliegue la copia al Worker                                                                                                                            |
-| `BETTER_AUTH_SECRET`    | Secreto del Worker (Cloudflare)   | Lo **genera el primer despliegue** de cada entorno (`scripts/prepare-secrets.mjs`) y no se vuelve a tocar. Nadie lo ve. Cambiarlo cierra todas las sesiones |
-| `APP_VERSION`           | Variable que pone el despliegue   | Primeros 7 caracteres del commit; aparece en `/api/health`                                                                                                  |
+| Nombre                  | Dónde                             | Para qué                                                                                                                                                                                                 |
+| ----------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | GitHub → secreto del repositorio  | Token "<producto> CI": Workers Scripts, Hyperdrive, KV (editar), Account Settings (leer); Workers Routes y DNS solo del dominio del producto                                                             |
+| `CLOUDFLARE_ACCOUNT_ID` | GitHub → variable del repositorio |                                                                                                                                                                                                          |
+| `DATABASE_URL`          | GitHub → secreto de cada entorno  | Cadena directa (sin `-pooler`) de la rama de Neon de ese entorno. Solo para migrar desde el CI                                                                                                           |
+| `RESEND_API_KEY`        | GitHub → secreto de cada entorno  | El despliegue la copia al Worker                                                                                                                                                                         |
+| `SONAR_TOKEN`           | GitHub → secreto del repositorio  | Token de SonarQube Cloud (My Account › Security) para el análisis con cobertura del CI. Requiere el análisis automático apagado en el proyecto (Administration › Analysis Method). Si falta, el CI falla |
+| `BETTER_AUTH_SECRET`    | Secreto del Worker (Cloudflare)   | Lo **genera el primer despliegue** de cada entorno (`scripts/prepare-secrets.mjs`) y no se vuelve a tocar. Nadie lo ve. Cambiarlo cierra todas las sesiones                                              |
+| `APP_VERSION`           | Variable que pone el despliegue   | Primeros 7 caracteres del commit; aparece en `/api/health`                                                                                                                                               |
 
 Lo que no es secreto (`APP_URL`, `EMAIL_FROM`, ids de Hyperdrive, dominios) está en `apps/api/wrangler.jsonc`.
 

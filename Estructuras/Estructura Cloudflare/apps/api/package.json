@@ -11,6 +11,7 @@
     "types": "wrangler types src/config/worker-configuration.d.ts --include-runtime false > /dev/null",
     "typecheck": "pnpm types && tsc -p tsconfig.json",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage --coverage.reporter=lcov --coverage.reporter=text-summary --coverage.include=src/**",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx database/scripts/migrate.ts",
     "db:seed": "tsx database/seeds/seed-dev.ts"
@@ -28,6 +29,7 @@
     "@cloudflare/workers-types": "5.20261209.1",
     "@types/node": "22.19.3",
     "@types/pg": "8.23.1",
+    "@vitest/coverage-v8": "4.1.12",
     "drizzle-kit": "0.31.11",
     "tsx": "4.23.15",
     "vitest": "4.1.12",

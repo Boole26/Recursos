@@ -59,7 +59,7 @@ mi-producto/
 
 1. **context**: id de la petición, configuración validada (`config/env.ts`), base de datos, correo y Better Auth.
 2. **request-log**: una línea JSON al terminar (método, ruta, status, ms, negocio; sin datos personales).
-3. **secureHeaders** y **csrf** (rechaza formularios de otros sitios).
+3. **secureHeaders** y **csrf** (rechaza formularios de otros sitios). **bodyLimit**: un cuerpo de más de 100 KB (`MAX_BODY_BYTES` en `app.ts`) se rechaza con 413 antes de leerlo.
 4. **requireUser**: sesión válida → `c.var.user`.
 5. **rate-limit**: 300 peticiones/min por persona (`API_RATE_LIMITER`); 10/min por IP en las rutas sensibles de `/api/auth`.
 6. **requireBusiness**: la persona pertenece al negocio del encabezado → `c.var.businessId` y `c.var.role`. Si no, 403 (igual si el negocio no existe).
@@ -116,6 +116,7 @@ Módulos de la fase 1:
 - **API** (`apps/api/tests/integration`): la misma app Hono del Worker contra un **PostgreSQL real** (`app_test`, que se vacía y migra al empezar). Cubren registro y verificación, contraseña, CSRF, negocios, **aislamiento entre negocios**, invitaciones, roles y el cron.
 - **Web**: Vitest + Testing Library.
 - **Shared**: los schemas.
+- **Cobertura y SonarQube Cloud:** el CI corre `pnpm test:coverage` (lcov de los tres paquetes) y manda el análisis a SonarQube Cloud, que espera el veredicto de la puerta de calidad (`sonar-project.properties`). Fuera de la cobertura, por decisión: las pantallas `.tsx` y los textos de i18n; la lógica `.ts` de la web sí cuenta.
 
 Decisión: las pruebas de la API corren en Node y no dentro de `@cloudflare/vitest-pool-workers` (como proponía el documento de la estructura). `vitest-pool-workers` todavía exige Vitest 4.1 y simular Hyperdrive contra un PostgreSQL real dentro del pool añade piezas frágiles; correr la app Hono en Node da pruebas rápidas contra una base de verdad. El runtime real de Workers se prueba con `pnpm dev` (workerd local) y el `/api/health` al final de cada despliegue. Cuando un módulo use colas, KV o Durable Objects, sus pruebas sí irán en `vitest-pool-workers`.
 
