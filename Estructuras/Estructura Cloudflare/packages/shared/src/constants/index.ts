@@ -59,6 +59,7 @@ export const ERROR_CODES = [
   'not_found',
   'conflict',
   'rate_limited',
+  'payload_too_large',
   'business_required',
   'last_owner',
   'already_member',

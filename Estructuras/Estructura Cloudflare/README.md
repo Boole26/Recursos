@@ -40,9 +40,9 @@ Base de datos: PostgreSQL 17 en **Neon**, conectada por **Hyperdrive**. Módulos
 ### 4. GitHub
 
 1. Entornos `staging` y `production` (solo rama `main`).
-2. Secretos: `CLOUDFLARE_API_TOKEN` (repositorio), `DATABASE_URL` y `RESEND_API_KEY` (cada entorno). Variable `CLOUDFLARE_ACCOUNT_ID`. El secreto de Better Auth **no se crea a mano**: lo genera el primer despliegue de cada entorno y nadie lo ve.
+2. Secretos: `CLOUDFLARE_API_TOKEN` y `SONAR_TOKEN` (repositorio), `DATABASE_URL` y `RESEND_API_KEY` (cada entorno). Variable `CLOUDFLARE_ACCOUNT_ID`. El secreto de Better Auth **no se crea a mano**: lo genera el primer despliegue de cada entorno y nadie lo ve.
 3. **Protege `main`** (Settings → Branches → Add rule): PR obligatorio, sin aprobaciones (la dueña une sus propios PR), checks obligatorios `Lint, tipos, pruebas y build` y `SonarCloud Code Analysis`, rama al día, sin bypass, sin force push ni borrado. Los checks solo se pueden elegir después de que corrieron una vez: abre primero un PR.
-4. Conecta el repositorio en **SonarCloud** (la configuración está en `.sonarcloud.properties`).
+4. Conecta el repositorio en **SonarQube Cloud** con el análisis automático **apagado** (Administration › Analysis Method): el análisis lo hace el CI con cobertura. Cambia la llave y la organización en `sonar-project.properties` (TODO(plantilla)) y crea el token para `SONAR_TOKEN`.
 
 ### 5. Primera migración y primer despliegue
 

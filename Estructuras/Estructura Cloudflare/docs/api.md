@@ -13,6 +13,7 @@ Errores: `{ "error": { "code": "…", "message": "…", "fields": { "campo": ["c
 | 404    | `not_found`                     | No existe (dentro de tu negocio)             |
 | 409    | `already_member` · `last_owner` | Ya está en el equipo · quedaría sin dueño    |
 | 410    | `invitation_invalid`            | Invitación usada, anulada o vencida          |
+| 413    | `payload_too_large`             | El cuerpo pasa de 100 KB                     |
 | 422    | `validation_error`              | Datos inválidos (ver `fields`)               |
 | 429    | `rate_limited`                  | Demasiadas peticiones                        |
 

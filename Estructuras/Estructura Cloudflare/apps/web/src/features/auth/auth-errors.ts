@@ -15,6 +15,7 @@ export function authErrorMessage(
 ): string {
   if (!err) return errors.internal_error;
   if (err.status === 429) return errors.rate_limited;
+  if (err.status === 413) return errors.payload_too_large;
   switch (err.code) {
     case 'INVALID_EMAIL_OR_PASSWORD':
       return t.auth.login.invalid;
