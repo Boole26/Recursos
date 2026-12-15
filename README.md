@@ -3,7 +3,9 @@
 Estructuras base de Boole para empezar proyectos. Cada carpeta de `Estructuras/` trae:
 
 - `ESTRUCTURA.md`: el árbol de carpetas del proyecto.
-- `AGENTS.md`: las reglas para trabajar en él, empezando por la **regla 0: nada de parches** (todo arreglo va a la raíz, con una prueba que falla sin él). Se copia a la raíz de cada proyecto nuevo.
+- `AGENTS.md`: las reglas para trabajar en él, empezando por la **regla 0: nada de parches** (todo arreglo va a la raíz, con una prueba que falla sin él). Se copia a la raíz de cada proyecto nuevo. Incluye el bloque **"Reglas de trabajo con Claude"** (reglas 1 a 11, acordadas el 15 dic 2026), para que todo proyecto nuevo nazca con ellas.
+
+El bloque tiene una sola fuente: `Estructuras/reglas-trabajo.md`. Para cambiarlo se edita esa fuente y se corre `node scripts/reglas-trabajo.mjs --escribir`, que lo copia a cada `AGENTS.md`. La revisión **Reglas** del CI (`node scripts/reglas-trabajo.mjs`) falla si alguna plantilla no lo tiene o quedó distinta.
 
 | Estructura | Para qué |
 | --- | --- |
