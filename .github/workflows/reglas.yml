@@ -1,0 +1,26 @@
+# Revisa que cada plantilla de Estructuras/ lleve en su AGENTS.md el mismo bloque
+# "Reglas de trabajo con Claude" que Estructuras/reglas-trabajo.md.
+name: Reglas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reglas:
+    name: Reglas de trabajo en cada plantilla
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas del verificador
+        run: node --test "scripts/*.test.mjs"
+      - name: Bloque igual en cada AGENTS.md
+        run: node scripts/reglas-trabajo.mjs
