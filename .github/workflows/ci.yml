@@ -1,0 +1,64 @@
+# CI de Recursos: cada PR a main debe pasar estas revisiones antes de unirse.
+# - Estructuras: cada estructura trae ESTRUCTURA.md y AGENTS.md con la regla 0, y no trae datos de un producto real.
+# - Estructura Cloudflare: la plantilla funciona como un producto nuevo (migración inicial, lint, tipos, pruebas con
+#   PostgreSQL real y build). Corre siempre, sin filtro de rutas, para que nunca quede un PR bloqueado sin check.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  estructuras:
+    name: Estructuras
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck de los scripts
+        run: shellcheck .github/scripts/*.sh
+      - name: Pruebas de la revisión
+        run: bash .github/scripts/revisar-estructuras.test.sh
+      - name: Revisar las estructuras
+        run: bash .github/scripts/revisar-estructuras.sh
+
+  cloudflare:
+    name: Estructura Cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Estructuras/Estructura Cloudflare
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U app" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://app:app@localhost:5432/app_test
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: Estructuras/Estructura Cloudflare/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: Estructuras/Estructura Cloudflare/.nvmrc
+          cache: pnpm
+          cache-dependency-path: Estructuras/Estructura Cloudflare/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Migración inicial (como en un producto nuevo)
+        run: pnpm db:generate --name create_auth_and_businesses
+      - name: Lint, tipos, pruebas y build
+        run: pnpm check

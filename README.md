@@ -13,3 +13,10 @@ Estructuras base de Boole para empezar proyectos. Cada carpeta de `Estructuras/`
 | `Estructura Angular` | Aplicaciones web con Angular |
 | `Estructura Java` | APIs con Java y Spring Boot (arquitectura hexagonal) |
 | `SQL SERVER` | Bases de datos SQL Server con migraciones |
+
+## Cómo se cambia
+
+Todo cambio entra por PR a `main`, y lo une Anahí cuando el CI está en verde (`.github/workflows/ci.yml`):
+
+- **Estructuras:** cada estructura trae `ESTRUCTURA.md` (o `README.md` si es una plantilla completa) y `AGENTS.md` con la regla 0, y ningún archivo de código o configuración trae nombres, llaves ni ids de Cloudflare de un producto real. Lo revisa `.github/scripts/revisar-estructuras.sh`, que tiene sus propias pruebas.
+- **Estructura Cloudflare:** la plantilla se prueba como un producto nuevo: genera la migración inicial y corre `pnpm check` (lint, tipos, pruebas con PostgreSQL real y build).
