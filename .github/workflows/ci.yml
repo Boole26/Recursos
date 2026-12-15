@@ -1,7 +1,10 @@
-# CI de Recursos: cada PR a main debe pasar estas revisiones antes de unirse.
-# - Estructuras: cada estructura trae ESTRUCTURA.md y AGENTS.md con la regla 0, y no trae datos de un producto real.
-# - Estructura Cloudflare: la plantilla funciona como un producto nuevo (migración inicial, lint, tipos, pruebas con
-#   PostgreSQL real y build). Corre siempre, sin filtro de rutas, para que nunca quede un PR bloqueado sin check.
+# CI de Recursos: cada PR a main debe pasar estas revisiones antes de unirse. Un solo lugar para
+# los revisores (scripts/, con sus pruebas) y un solo workflow:
+# - Reglas de trabajo: el bloque de Estructuras/reglas-trabajo.md está igual en cada AGENTS.md.
+# - Estructuras: cada estructura trae su árbol y su AGENTS.md, y no trae datos de un producto real.
+# - Estructura Cloudflare: la plantilla funciona como un producto nuevo (migración inicial, lint,
+#   tipos, pruebas con PostgreSQL real y build).
+# Corre siempre, sin filtro de rutas, para que nunca quede un PR bloqueado sin check.
 name: CI
 
 on:
@@ -13,18 +16,21 @@ permissions:
   contents: read
 
 jobs:
-  estructuras:
-    name: Estructuras
+  revisores:
+    name: Reglas de trabajo y estructuras
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Shellcheck de los scripts
-        run: shellcheck .github/scripts/*.sh
-      - name: Pruebas de la revisión
-        run: bash .github/scripts/revisar-estructuras.test.sh
-      - name: Revisar las estructuras
-        run: bash .github/scripts/revisar-estructuras.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas de los revisores
+        run: node --test "scripts/*.test.mjs"
+      - name: Reglas de trabajo en cada AGENTS.md
+        run: node scripts/reglas-trabajo.mjs
+      - name: Estructuras completas y sin datos de un producto real
+        run: node scripts/estructuras.mjs
 
   cloudflare:
     name: Estructura Cloudflare
